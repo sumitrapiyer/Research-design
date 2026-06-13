@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Design Guide — Agentic AI in Personalized Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16213A;
+    --paper:#F2F3EE;
+    --card:#FFFFFF;
+    --teal:#3E6E68;   --teal-soft:#DEE9E6;
+    --rose:#B5778A;   --rose-soft:#F5E5EA;
+    --gold:#D79A2C;   --gold-soft:#FBF0DA;
+    --plum:#7C6A9C;   --plum-soft:#EAE4F0;
+    --line:#D6DAD2;
+    --muted:#6E7873;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    min-height:100vh;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; font-weight:600; margin:0;}
+  code, .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- Sidebar ---------- */
+  nav.sidebar{
+    width:248px; flex-shrink:0;
+    background:var(--ink); color:#fff;
+    position:sticky; top:0; height:100vh;
+    overflow-y:auto;
+    padding:28px 18px;
+  }
+  nav.sidebar .brand{
+    font-family:'Fraunces',serif; font-weight:700; font-size:17px;
+    margin-bottom:4px; line-height:1.3;
+  }
+  nav.sidebar .brand-sub{
+    font-size:11px; color:#9AA6B8; margin-bottom:22px;
+    letter-spacing:.05em;
+  }
+  nav.sidebar p.group-label{
+    font-family:'IBM Plex Mono',monospace; font-size:10px;
+    text-transform:uppercase; letter-spacing:.15em;
+    color:#7E8CA3; margin:20px 0 8px;
+  }
+  nav.sidebar a{
+    display:block; color:#D7DDE8; text-decoration:none;
+    font-size:13px; padding:5px 0; line-height:1.4;
+    border-left:2px solid transparent; padding-left:8px;
+    transition:.15s;
+  }
+  nav.sidebar a:hover{color:#fff; border-left-color:var(--gold);}
+
+  /* ---------- Main content ---------- */
+  main{
+    flex:1; padding:44px 5vw 80px;
+    max-width:880px; margin:0 auto;
+  }
+  header.intro{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    letter-spacing:.18em; text-transform:uppercase; color:var(--teal); margin:0 0 8px;
+  }
+  header.intro h1{font-size:30px; line-height:1.2; margin-bottom:10px;}
+  header.intro p{font-size:14.5px; color:var(--muted); line-height:1.65; max-width:680px;}
+
+  /* Quick comparison table */
+  /* Definitions grid (validity / reliability / trustworthiness) */
+  .def-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;}
+  .def-item{background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:10px 12px;}
+  .def-item h4{
+    margin:0 0 4px; font-family:'Inter',sans-serif; font-size:13.5px; font-weight:600;
+    text-transform:none; letter-spacing:0; color:var(--ink);
+  }
+  .def-item p{font-size:13px; margin:0; line-height:1.6; color:var(--ink);}
+  @media (max-width:640px){.def-grid{grid-template-columns:1fr;}}
+
+  .quick-table-wrap{overflow-x:auto; margin:24px 0 40px;}
+  table.quick{
+    width:100%; border-collapse:collapse; font-size:12.5px;
+    background:var(--card); border:1px solid var(--line);
+  }
+  table.quick th, table.quick td{
+    border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;
+  }
+  table.quick th{
+    background:var(--ink); color:#fff; font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.07em;
+  }
+  table.quick tr:nth-child(even) td{background:#F7F8F5;}
+
+  /* ---------- Design cards ---------- */
+  section.design{
+    background:var(--card); border:1px solid var(--line); border-left:5px solid var(--teal);
+    border-radius:6px; padding:22px 26px 26px; margin-bottom:26px;
+  }
+  section.design.cat-qual{border-left-color:var(--rose);}
+  section.design.cat-quant{border-left-color:var(--teal);}
+  section.design.cat-mixed{border-left-color:var(--gold);}
+  section.design.cat-other{border-left-color:var(--plum);}
+
+  .tag{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:10px;
+    text-transform:uppercase; letter-spacing:.1em; font-weight:600;
+    padding:3px 9px; border-radius:3px; margin-bottom:8px;
+  }
+  .cat-qual .tag{background:var(--rose-soft); color:#8a4f63;}
+  .cat-quant .tag{background:var(--teal-soft); color:var(--teal);}
+  .cat-mixed .tag{background:var(--gold-soft); color:#8a6213;}
+  .cat-other .tag{background:var(--plum-soft); color:#5b4c7a;}
+
+  section.design h2{font-size:20px; margin-bottom:14px;}
+  section.design h4{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.1em; color:var(--muted); margin:16px 0 6px;
+  }
+  section.design p, section.design li{font-size:14px; line-height:1.65;}
+  section.design ol{margin:4px 0 0; padding-left:20px;}
+  section.design ol li{margin-bottom:3px;}
+
+  .example{
+    background:var(--paper); border:1px dashed var(--line); border-radius:5px;
+    padding:10px 14px; margin-top:6px; font-size:13.5px; line-height:1.6;
+  }
+  .example .ex-label{
+    font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase;
+    letter-spacing:.1em; color:var(--teal); display:block; margin-bottom:4px;
+  }
+
+  /* ---------- Toolkit ---------- */
+  section.toolkit{
+    background:var(--card); border:1px solid var(--line); border-radius:6px;
+    padding:22px 26px 26px; margin-bottom:26px;
+  }
+  section.toolkit h2{font-size:22px; margin-bottom:6px;}
+  section.toolkit > p.lead{color:var(--muted); font-size:14px; margin-bottom:18px;}
+  .toolkit-block{margin-bottom:18px;}
+  .toolkit-block h3{font-size:15px; margin-bottom:6px; color:var(--ink);}
+  .toolkit-block p, .toolkit-block li{font-size:14px; line-height:1.65;}
+  .toolkit-block ul{margin:4px 0; padding-left:20px;}
+  .formula{
+    background:var(--ink); color:#EFF3F1; font-family:'IBM Plex Mono',monospace;
+    font-size:13px; padding:10px 14px; border-radius:5px; margin:8px 0;
+    display:inline-block;
+  }
+
+  /* ---------- References ---------- */
+  footer.refs{
+    border-top:2px solid var(--ink); padding-top:16px; margin-top:30px;
+    font-size:12.5px; color:var(--muted); line-height:1.7;
+  }
+  footer.refs h3{font-size:13px; color:var(--ink); margin-bottom:8px;
+    font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.1em;}
+
+  @media print{
+    nav.sidebar{display:none;}
+    body{display:block;}
+    main{max-width:none; padding:10px 18px;}
+    section.design, section.toolkit{break-inside:avoid;}
+  }
+  @media (max-width:880px){
+    body{display:block;}
+    nav.sidebar{
+      position:static; width:100%; height:auto;
+      display:flex; flex-wrap:wrap; gap:4px 14px; padding:16px 20px;
+    }
+    nav.sidebar .brand-sub, nav.sidebar p.group-label{display:none;}
+    nav.sidebar .brand{width:100%;}
+    main{padding:28px 5vw 60px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="brand">Research Design Guide</div>
+  <div class="brand-sub">Agentic AI in Personalized Education</div>
+
+  <p class="group-label">Foundations</p>
+  <a href="#intro">Choosing a design</a>
+  <a href="#validity-reliability">Validity, reliability & trustworthiness</a>
+  <a href="#qualitative">1. Qualitative</a>
+  <a href="#quantitative">2. Quantitative</a>
+  <a href="#mixed">3. Mixed Methods</a>
+  <a href="#dsr">4. Design Science Research</a>
+
+  <p class="group-label">Bounded & Comparative</p>
+  <a href="#case-study">5. Case Study</a>
+  <a href="#multi-case">6. Multiple Case Study</a>
+  <a href="#regression">7. Regression / Correlational</a>
+  <a href="#action-research">8. Action Research</a>
+
+  <p class="group-label">Time & Culture</p>
+  <a href="#cross-sectional">9. Cross-Sectional</a>
+  <a href="#longitudinal">10. Longitudinal</a>
+  <a href="#ethnography">11. Ethnography</a>
+  <a href="#comparative">12. Comparative Design</a>
+
+  <p class="group-label">Toolkit</p>
+  <a href="#sampling">Sampling & sample size</a>
+  <a href="#references">References</a>
+</nav>
+
+<main>
+
+  <header class="intro" id="intro">
+    <p class="eyebrow">Research Design Guide</p>
+    <h1>Choosing and Carrying Out a Research Design</h1>
+    <p>
+      This guide walks through twelve research design traditions relevant to a study on agentic AI in
+      personalized education. For each design it covers what it is, why and when to choose it, how
+      hypotheses or propositions fit (or don't), the typical steps, a worked example drawn from this
+      project's topic, the relevant validity/reliability considerations, and how sample size is determined.
+      The overall framing follows the logic used by Creswell (in <em>Research Design: Qualitative,
+      Quantitative, and Mixed Methods Approaches</em>) and by Leedy and Ormrod (in <em>Practical Research:
+      Planning and Design</em>) for matching a design to a research problem — paraphrased and adapted here,
+      not reproduced.
+    </p>
+  </header>
+
+  <section class="toolkit" id="validity-reliability">
+    <h2>Validity, Reliability & Trustworthiness — Core Definitions</h2>
+    <p class="lead">These terms recur throughout every design below. Validity and reliability are the
+    vocabulary of quantitative (and much mixed-methods) work; qualitative research uses a parallel
+    vocabulary of trustworthiness. Each design's "Validity & reliability" section refers back to these
+    definitions.</p>
+
+    <div class="toolkit-block">
+      <h3>Validity — does it measure/show what it claims to?</h3>
+      <p>Validity is the extent to which a study's design, instruments, and conclusions accurately
+      represent the concepts and relationships they claim to represent, free from systematic error or
+      misinterpretation.</p>
+      <div class="def-grid">
+        <div class="def-item">
+          <h4>Internal validity</h4>
+          <p>The extent to which a study design rules out alternative explanations for an observed
+          effect, so that any change in the outcome can be attributed to the variable being studied
+          rather than to confounds such as history, maturation, selection, or attrition.</p>
+        </div>
+        <div class="def-item">
+          <h4>External validity</h4>
+          <p>The extent to which findings can be generalized beyond the specific sample, setting, and
+          time period of the study — to other students, schools, or contexts (sometimes split into
+          population, ecological, and temporal validity).</p>
+        </div>
+        <div class="def-item">
+          <h4>Construct validity</h4>
+          <p>The extent to which an instrument or operational definition actually captures the
+          theoretical concept it claims to measure — e.g., whether a "trust in AI agents" scale truly
+          measures trust rather than something adjacent like familiarity.</p>
+        </div>
+        <div class="def-item">
+          <h4>Content validity</h4>
+          <p>Whether the items of an instrument adequately cover the full breadth of the construct's
+          domain, typically judged through expert review of the items before data collection begins.</p>
+        </div>
+        <div class="def-item">
+          <h4>Criterion-related validity</h4>
+          <p>Whether scores on an instrument relate to an outcome of interest: <strong>predictive
+          validity</strong> (scores predict a future outcome) and <strong>concurrent validity</strong>
+          (scores correlate with an already-established measure taken at the same time).</p>
+        </div>
+        <div class="def-item">
+          <h4>Statistical conclusion validity</h4>
+          <p>Whether the statistical analyses used are appropriate, assumptions are met, and the study
+          is adequately powered to support the conclusions drawn from the data.</p>
+        </div>
+        <div class="def-item">
+          <h4>Face validity</h4>
+          <p>Whether an instrument appears, on the surface, to measure what it is intended to measure —
+          the weakest form of validity evidence, often used only as an initial sanity check.</p>
+        </div>
+        <div class="def-item">
+          <h4>Convergent & discriminant validity</h4>
+          <p>Sub-types of construct validity: <strong>convergent</strong> validity is shown when a
+          measure correlates with other measures of the same or related constructs; <strong>discriminant</strong>
+          validity is shown when it does <em>not</em> correlate with measures of unrelated constructs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolkit-block">
+      <h3>Reliability — would it give consistent results?</h3>
+      <p>Reliability is the consistency, stability, and repeatability of a measurement — whether the same
+      instrument, applied under similar conditions, would produce similar results.</p>
+      <div class="def-grid">
+        <div class="def-item">
+          <h4>Internal consistency</h4>
+          <p>Whether items within a single scale consistently measure the same underlying construct,
+          most commonly assessed with <strong>Cronbach's alpha</strong> (α ≥ .70 generally acceptable,
+          .80+ good).</p>
+        </div>
+        <div class="def-item">
+          <h4>Test–retest reliability</h4>
+          <p>The consistency of scores when the same instrument is given to the same people at two
+          different points in time, under conditions where the underlying construct is not expected to
+          have changed.</p>
+        </div>
+        <div class="def-item">
+          <h4>Inter-rater reliability</h4>
+          <p>The degree of agreement between two or more independent raters or coders evaluating the same
+          material (e.g., two coders rating the same interview transcripts), often reported as Cohen's
+          kappa or an intraclass correlation coefficient (ICC).</p>
+        </div>
+        <div class="def-item">
+          <h4>Parallel-forms reliability</h4>
+          <p>The consistency of results across two different but equivalent versions of an instrument
+          designed to measure the same construct.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolkit-block">
+      <h3>Trustworthiness — the qualitative parallel</h3>
+      <p>Because qualitative research does not aim for statistical generalization or repeatable
+      measurement in the same sense, Lincoln and Guba's framework of trustworthiness offers parallel
+      criteria for judging rigor.</p>
+      <div class="def-grid">
+        <div class="def-item">
+          <h4>Credibility <span class="mono" style="font-size:11px; color:var(--muted);">≈ internal validity</span></h4>
+          <p>Confidence that the findings accurately represent participants' views and the phenomenon
+          studied, often strengthened through prolonged engagement, triangulation, and member checking.</p>
+        </div>
+        <div class="def-item">
+          <h4>Transferability <span class="mono" style="font-size:11px; color:var(--muted);">≈ external validity</span></h4>
+          <p>The extent to which findings could apply in other contexts, supported by thick description
+          that lets readers judge similarity to their own setting — rather than statistical
+          generalization.</p>
+        </div>
+        <div class="def-item">
+          <h4>Dependability <span class="mono" style="font-size:11px; color:var(--muted);">≈ reliability</span></h4>
+          <p>Whether the research process is logical, traceable, and well-documented, so that another
+          researcher could follow the same procedures and arrive at comparable conclusions.</p>
+        </div>
+        <div class="def-item">
+          <h4>Confirmability <span class="mono" style="font-size:11px; color:var(--muted);">≈ objectivity</span></h4>
+          <p>The degree to which findings are shaped by participants and data rather than researcher
+          bias, typically evidenced through an audit trail and reflexive notes on the researcher's role.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="quick-table-wrap">
+    <table class="quick">
+      <tr>
+        <th>Design</th><th>Data type</th><th>Hypothesis or proposition?</th><th>Typical sample logic</th>
+      </tr>
+      <tr><td>Qualitative</td><td>Words, images, observations</td><td>Propositions / guiding questions</td><td>Purposive; saturation</td></tr>
+      <tr><td>Quantitative</td><td>Numeric, measured variables</td><td>Formal H₀ / H₁</td><td>Probability; power analysis</td></tr>
+      <tr><td>Mixed Methods</td><td>Both, integrated</td><td>Hypotheses (quant strand) + propositions (qual strand)</td><td>Nested: power analysis + purposive subsample</td></tr>
+      <tr><td>Design Science Research</td><td>Artifact + evaluation data</td><td>Design propositions / technological rules</td><td>Small purposive evaluation sample</td></tr>
+      <tr><td>Case Study</td><td>Multiple sources, one case</td><td>Theoretical propositions (or none if exploratory)</td><td>One case, purposefully selected</td></tr>
+      <tr><td>Multiple Case Study</td><td>Multiple sources, several cases</td><td>Cross-case propositions (replication logic)</td><td>4–10 cases, theoretical sampling</td></tr>
+      <tr><td>Regression / Correlational</td><td>Numeric, multiple variables</td><td>Formal H₀ / H₁ about relationships</td><td>Power analysis (≈10–20 per predictor)</td></tr>
+      <tr><td>Action Research</td><td>Mixed, cyclical</td><td>Working propositions, revised each cycle</td><td>Intact group / whole class</td></tr>
+      <tr><td>Cross-Sectional</td><td>Numeric or mixed, one time point</td><td>Hypotheses about group differences/associations</td><td>Probability sampling; Cochran's formula</td></tr>
+      <tr><td>Longitudinal</td><td>Numeric or mixed, repeated waves</td><td>Hypotheses about change/trajectories</td><td>Power analysis + attrition buffer</td></tr>
+      <tr><td>Ethnography</td><td>Fieldnotes, artifacts, interviews</td><td>None at outset; emergent</td><td>One site, depth over time (no formula)</td></tr>
+      <tr><td>Comparative</td><td>Numeric and/or qualitative, multiple units</td><td>Hypotheses (quant) or propositions (qual/QCA)</td><td>Matched/stratified groups; power analysis per group</td></tr>
+    </table>
+  </div>
+
+  <!-- ============ 1. QUALITATIVE ============ -->
+  <section class="design cat-qual" id="qualitative">
+    <span class="tag">Qualitative</span>
+    <h2>1. Qualitative Research Design</h2>
+
+    <h4>What it is</h4>
+    <p>An inductive, interpretive approach to understanding meaning, experience, and context through
+    non-numeric data such as interviews, observations, and documents. The researcher is the primary
+    instrument, and understanding emerges from the data rather than being imposed beforehand.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when little is known about a phenomenon, when the goal is to understand "how" or "why"
+    something happens, or when you need rich, context-dependent insight that numbers alone cannot capture
+    — for example, how teachers make sense of working alongside an autonomous AI agent.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>Formal hypotheses are avoided because qualitative work is exploratory and inductive. Researchers
+    instead use broad research questions and sometimes tentative <strong>propositions</strong> or
+    sensitizing concepts that guide initial data collection but remain open to revision as themes emerge.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Define the phenomenon and central research questions.</li>
+      <li>Select a qualitative approach (phenomenology, grounded theory, narrative, ethnography, case study).</li>
+      <li>Purposively select participants who can speak richly to the phenomenon.</li>
+      <li>Collect data through interviews, observation, or document analysis.</li>
+      <li>Analyze using coding and thematic or inductive analysis.</li>
+      <li>Establish trustworthiness and report findings as themes/narratives.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      Exploring how secondary-school teachers experience handing over instructional decisions to an
+      agentic AI tutor. Fifteen teachers are interviewed in depth; transcripts are coded and analyzed
+      thematically, producing themes such as "loss of pedagogical control" and "renegotiated trust."
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p>Quantitative validity/reliability terms are replaced with <strong>credibility</strong> (accurate
+    representation of participants' views, often via member checking), <strong>transferability</strong>
+    (thick description so others can judge applicability), <strong>dependability</strong> (consistent,
+    documented procedures), and <strong>confirmability</strong> (an audit trail showing findings are
+    grounded in data, not researcher bias).</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Purposive sampling is the norm (selecting information-rich participants). Sample size is determined
+    by <strong>data saturation</strong> — data collection stops once new interviews or observations stop
+    producing new codes or themes, commonly somewhere between 12 and 20 interviews, depending on the
+    homogeneity of the group and depth of each interview.</p>
+  </section>
+
+  <!-- ============ 2. QUANTITATIVE ============ -->
+  <section class="design cat-quant" id="quantitative">
+    <span class="tag">Quantitative</span>
+    <h2>2. Quantitative Research Design</h2>
+
+    <h4>What it is</h4>
+    <p>A deductive approach that measures variables numerically and uses statistical analysis to test
+    relationships, differences, or effects, typically starting from an existing theory or prior literature.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when the goal is to test a theory or hypothesis, measure the size of an effect, or
+    generalize findings to a wider population — for example, testing whether agentic AI tutoring produces
+    measurably different learning outcomes than traditional instruction.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>Hypotheses are central. A <strong>null hypothesis (H₀)</strong> (no effect/relationship) is stated
+    alongside an <strong>alternative hypothesis (H₁)</strong> (an effect or relationship exists), and the
+    study is designed specifically to allow statistical rejection or retention of H₀.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Review literature and theory to ground the hypotheses.</li>
+      <li>State formal H₀/H₁ and operationalize variables.</li>
+      <li>Select a design — experimental, quasi-experimental, correlational, or survey.</li>
+      <li>Determine sample size via power analysis.</li>
+      <li>Collect data using validated instruments.</li>
+      <li>Run the appropriate statistical test and interpret effect sizes/significance.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      H₀: there is no significant difference in post-test scores between students taught with an agentic
+      AI tutor and those taught conventionally. An independent-samples t-test (or ANOVA across multiple
+      classrooms) compares mean post-test scores between the two groups.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p><strong>Internal validity</strong> (did the intervention cause the outcome, free of confounds),
+    <strong>external validity</strong> (generalizability), <strong>construct validity</strong> (do
+    instruments measure the intended concept), and <strong>statistical conclusion validity</strong>
+    (appropriate, sufficiently powered analysis). Reliability is assessed via internal consistency
+    (Cronbach's alpha), test–retest stability, or inter-rater reliability.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Probability sampling (simple random, stratified) supports generalization. Sample size is set via
+    <strong>a-priori power analysis</strong> based on desired power (commonly .80), alpha (.05), and an
+    expected effect size — e.g., roughly 400 students across 20 classrooms to detect a medium effect
+    (d ≈ 0.30) with 80% power.</p>
+  </section>
+
+  <!-- ============ 3. MIXED METHODS ============ -->
+  <section class="design cat-mixed" id="mixed">
+    <span class="tag">Mixed Methods</span>
+    <h2>3. Mixed Methods Design</h2>
+
+    <h4>What it is</h4>
+    <p>A design that deliberately integrates qualitative and quantitative strands within a single study,
+    on the premise that combining numbers with narrative produces a more complete answer than either
+    alone. Common variants include convergent, explanatory sequential, exploratory sequential, and
+    embedded designs.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when a single research question has both a "what/how much" component and a "why/how"
+    component — for example, measuring how much agentic AI use changes engagement <em>and</em> understanding
+    why those changes occur from students' and teachers' perspectives.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p><strong>Both</strong>, used in different strands: the quantitative strand carries formal H₀/H₁,
+    while the qualitative strand uses research questions or propositions. Integration produces
+    <em>meta-inferences</em> that neither strand could produce alone.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Choose the mixed-methods design type (e.g., explanatory sequential).</li>
+      <li>Collect and analyze the quantitative strand first (or concurrently).</li>
+      <li>Collect and analyze the qualitative strand (often a purposive subsample).</li>
+      <li>Merge findings using a joint display or side-by-side comparison.</li>
+      <li>Draw integrated meta-inferences that answer the overarching question.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      An explanatory sequential design: survey 400 students on engagement and learning outcomes (quant),
+      then conduct follow-up interviews with 20 students purposefully selected to represent high, medium,
+      and low engagement, to explain the patterns found in the survey (qual).
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p>Mixed-methods "legitimation" combines both traditions: quantitative rigor (internal/external
+    validity, reliability of instruments) for the numeric strand, and credibility/dependability for the
+    qualitative strand, plus an additional check on <strong>integration quality</strong> — whether the
+    two strands' findings are coherently combined rather than simply juxtaposed.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>The quantitative strand uses power-analysis-based probability sampling; the qualitative strand
+    typically uses a smaller, <strong>purposive subsample drawn from the quantitative sample</strong>
+    (nested sampling), with its size guided by saturation rather than statistical power.</p>
+  </section>
+
+  <!-- ============ 4. DESIGN SCIENCE RESEARCH ============ -->
+  <section class="design cat-mixed" id="dsr">
+    <span class="tag">Design Science Research</span>
+    <h2>4. Design Science Research (DSR)</h2>
+
+    <h4>What it is</h4>
+    <p>A problem-solving paradigm focused on designing, building, and evaluating purposeful
+    <strong>artifacts</strong> — models, frameworks, prototypes, or systems — that address an identified
+    practical problem, common in information systems and educational technology research.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when the contribution of the study is the <em>creation</em> of something new — for
+    example, designing and prototyping a new agentic AI tutoring framework — rather than only studying
+    phenomena that already exist.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>DSR uses <strong>design propositions</strong> or "technological rules" of the form: if an artifact
+    with features X is applied in context Y, it produces outcome Z. These are not statistical hypotheses
+    but justified design claims that the evaluation phase tests.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Identify the problem and motivate its importance.</li>
+      <li>Define objectives for a solution.</li>
+      <li>Design and develop the artifact.</li>
+      <li>Demonstrate the artifact solving an instance of the problem.</li>
+      <li>Evaluate it (often using quantitative and/or qualitative methods).</li>
+      <li>Communicate the design knowledge gained.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      Designing an agentic AI advising framework for personalized course planning, building a working
+      prototype, and evaluating it with a pilot of 30 students using pre/post surveys and follow-up
+      interviews to assess usability and perceived value.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p>Evaluated through <strong>rigor</strong> (the artifact is grounded in existing theory and methods)
+    and <strong>relevance</strong> (it addresses a real organizational/educational need). Reliability of
+    the evaluation rests on whether results would hold if the artifact were tested again under similar
+    conditions, often checked through repeated demonstration cycles.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Evaluation samples are typically small and purposive (e.g., a pilot classroom or a panel of expert
+    users), since the goal is to demonstrate feasibility and gather formative feedback rather than to
+    generalize statistically; if a later evaluation phase uses surveys or experiments, ordinary power
+    analysis or saturation logic applies to that sub-study.</p>
+  </section>
+
+  <!-- ============ 5. CASE STUDY ============ -->
+  <section class="design cat-other" id="case-study">
+    <span class="tag">Case Study</span>
+    <h2>5. Case Study Design</h2>
+
+    <h4>What it is</h4>
+    <p>An in-depth, bounded investigation of a single case — a person, classroom, school, or program —
+    using multiple sources of evidence to build a rich, holistic understanding within its real-world
+    context.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when you want to understand a complex phenomenon as it unfolds in one specific setting,
+    especially when the boundaries between the phenomenon and its context are not clear-cut — for example,
+    how one university's pilot of an agentic AI advising system actually plays out.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>Yin's <strong>theoretical propositions</strong> can guide an explanatory case study (statements
+    about expected patterns that focus data collection), but a purely <strong>exploratory</strong> case
+    study may proceed with research questions only and no propositions at all.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Define the case and its boundaries (time, place, scope).</li>
+      <li>Develop research questions and, if explanatory, theoretical propositions.</li>
+      <li>Select the case purposefully (typical, extreme, or revelatory).</li>
+      <li>Collect data from multiple sources for triangulation (interviews, documents, observation).</li>
+      <li>Analyze for within-case patterns against the propositions.</li>
+      <li>Report as a detailed narrative with supporting evidence.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      A single university's first-year deployment of an agentic AI academic-advising tool is examined
+      through interviews with advisors and students, system usage logs, and policy documents, to explain
+      why adoption succeeded in some departments but stalled in others.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p><strong>Construct validity</strong> via multiple sources of evidence and a clear chain of evidence;
+    <strong>internal validity</strong> via pattern matching against propositions; <strong>external
+    validity</strong> via analytic (not statistical) generalization to theory; <strong>reliability</strong>
+    via a documented case study protocol and case database others could follow.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>There is no numeric sample of "cases" — one case is purposefully selected because it is
+    information-rich for the research question. Within the case, participants/documents are sampled
+    purposively until the picture of the case is sufficiently complete.</p>
+  </section>
+
+  <!-- ============ 6. MULTIPLE CASE STUDY ============ -->
+  <section class="design cat-other" id="multi-case">
+    <span class="tag">Multiple Case Study</span>
+    <h2>6. Multiple Case Study Design</h2>
+
+    <h4>What it is</h4>
+    <p>An extension of the case study approach that examines several cases using a common protocol, so
+    findings can be compared across cases to strengthen or refine conclusions through replication logic.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when you want to know whether a pattern holds across different settings, or why it
+    differs — for example, comparing how agentic AI implementation unfolds across several schools with
+    different levels of technological readiness.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>Cross-case <strong>propositions</strong> predict either <em>literal replication</em> (similar
+    results expected across similar cases) or <em>theoretical replication</em> (contrasting results
+    expected for theoretically meaningful reasons), and each case is analyzed against these expectations.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Select multiple cases based on replication logic, not random sampling.</li>
+      <li>Develop a common data collection protocol for all cases.</li>
+      <li>Collect data within each case.</li>
+      <li>Conduct within-case analysis for each case individually.</li>
+      <li>Conduct cross-case synthesis comparing patterns.</li>
+      <li>Draw conclusions about what generalizes and what is context-dependent.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      Four to six schools with varying organizational readiness implement the same agentic AI tutoring
+      system. Each school is studied as a case (interviews, observations, implementation records), then
+      compared to identify which readiness factors consistently predict successful integration.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p>Carries forward all single-case-study validity considerations, with <strong>external validity</strong>
+    strengthened through cross-case replication — findings that hold across several purposefully varied
+    cases are more defensible than findings from one case alone.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Typically <strong>4 to 10 cases</strong> is considered sufficient to observe both replication and
+    contrast without becoming unmanageable; cases are selected through <strong>theoretical sampling</strong>
+    (chosen for what they can reveal), not statistical representativeness.</p>
+  </section>
+
+  <!-- ============ 7. REGRESSION / CORRELATIONAL ============ -->
+  <section class="design cat-quant" id="regression">
+    <span class="tag">Regression / Correlational</span>
+    <h2>7. Regression / Correlational Design</h2>
+
+    <h4>What it is</h4>
+    <p>A non-experimental quantitative design that examines the strength and direction of relationships
+    between variables — including how well one or more predictor variables explain or predict an
+    outcome — without manipulating any variable.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when you want to know how multiple factors relate to an outcome in a real-world setting
+    where manipulation isn't possible or ethical — for example, how AI agent autonomy level, students'
+    prior technology experience, and self-regulation jointly relate to engagement.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>Formal hypotheses are used: H₀ typically states that a predictor has no significant relationship
+    with (or does not significantly predict) the outcome, while H₁ states that it does, often with a
+    specified direction.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Identify predictor (independent) and outcome (dependent) variables from theory.</li>
+      <li>Select a sample and measure all variables with validated instruments.</li>
+      <li>Check regression assumptions (linearity, normality of residuals, homoscedasticity, multicollinearity).</li>
+      <li>Run the regression model (simple or multiple).</li>
+      <li>Interpret coefficients, R², and significance of each predictor.</li>
+      <li>Report effect sizes and confidence intervals alongside p-values.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      A multiple regression with student engagement as the outcome and AI agent autonomy level, prior
+      technology experience, and baseline self-regulation scores as predictors, testing which factors
+      significantly predict engagement and how much variance they jointly explain.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p><strong>Statistical conclusion validity</strong> (appropriate model, assumptions met) and
+    <strong>construct validity</strong> of each measured variable are central. Reliability of each scale
+    used (e.g., the engagement measure) is reported via <strong>Cronbach's alpha</strong>, ideally ≥ .70.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Probability sampling is preferred. A common rule of thumb is roughly <strong>10–20 participants per
+    predictor variable</strong>, but the more rigorous approach is an a-priori power analysis (e.g., via
+    G*Power) specifying the number of predictors, expected effect size (f²), alpha, and desired power.</p>
+  </section>
+
+  <!-- ============ 8. ACTION RESEARCH ============ -->
+  <section class="design cat-other" id="action-research">
+    <span class="tag">Action Research</span>
+    <h2>8. Action Research Design</h2>
+
+    <h4>What it is</h4>
+    <p>A cyclical, participatory approach in which practitioners and researchers collaboratively plan an
+    action, implement it, observe its effects, and reflect — then revise and repeat — to improve practice
+    in a real setting while generating knowledge about that improvement.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when the goal is practical improvement of one's own practice, not just description —
+    for example, a teacher iteratively refining how they integrate an agentic AI assistant into their
+    lessons over a semester.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>Usually <strong>none</strong> formally at the outset. Instead, the team articulates a tentative
+    <strong>working proposition</strong> or improvement goal for each cycle, which is revised based on
+    what is observed — the proposition evolves cycle by cycle rather than being tested once.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Identify a problem or area for improvement in practice.</li>
+      <li>Plan an intervention or change.</li>
+      <li>Act — implement the change.</li>
+      <li>Observe and collect data on its effects.</li>
+      <li>Reflect on what worked and why.</li>
+      <li>Revise the plan and repeat the cycle.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      Over three cycles across a semester, a teacher adjusts how students are introduced to an agentic AI
+      writing assistant, collecting student feedback and keeping a reflective journal after each cycle to
+      refine the approach for the next.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p>Quality is judged through <strong>dialogic validity</strong> (peer/critical-friend review of
+    interpretations), <strong>democratic validity</strong> (stakeholders' voices are represented), and
+    <strong>catalytic validity</strong> (did the research actually lead to meaningful change). Reliability
+    in the conventional sense is less relevant; transparency of the cycle-by-cycle process substitutes
+    for it.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Usually involves the <strong>whole intact group</strong> the practitioner already works with (e.g.,
+    one classroom) — a convenience sample by design, since the purpose is situated improvement rather
+    than generalization to other settings.</p>
+  </section>
+
+  <!-- ============ 9. CROSS-SECTIONAL ============ -->
+  <section class="design cat-quant" id="cross-sectional">
+    <span class="tag">Cross-Sectional</span>
+    <h2>9. Cross-Sectional Design</h2>
+
+    <h4>What it is</h4>
+    <p>A design in which data is collected from a sample at a single point in time, used to describe
+    characteristics of a population or examine associations between variables as they exist "right now."</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this for a snapshot of current attitudes, prevalence, or relationships — for example,
+    measuring students' current level of trust in AI tutoring agents across different grade levels — when
+    tracking change over time is not the goal or not feasible.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>Hypotheses are common — about differences between groups (e.g., trust differs by grade level) or
+    associations between variables measured at the same time — but causal language is avoided, since a
+    single time point cannot establish that one variable preceded another.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Define the target population and variables of interest.</li>
+      <li>Select a sample, ideally via probability sampling for representativeness.</li>
+      <li>Administer the survey/instrument once.</li>
+      <li>Run descriptive and comparative/correlational statistics.</li>
+      <li>Interpret results while explicitly noting they describe associations, not causes.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      A single survey of 500 students across elementary, middle, and high school measures current trust
+      in and acceptance of AI tutoring agents, comparing mean scores across grade-level groups.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p>Strong potential for <strong>external validity</strong> if the sample is representative, but weak
+    for <strong>internal/causal validity</strong> since there is no temporal precedence between variables.
+    Reliability is established through the internal consistency (Cronbach's alpha) of the survey scales.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Probability sampling (often stratified by grade or school type). Sample size for estimating a
+    proportion or mean with a given margin of error is commonly calculated with
+    <strong>Cochran's formula</strong>; for comparing groups, power analysis is used instead (see Toolkit
+    below).</p>
+  </section>
+
+  <!-- ============ 10. LONGITUDINAL ============ -->
+  <section class="design cat-quant" id="longitudinal">
+    <span class="tag">Longitudinal</span>
+    <h2>10. Longitudinal Design</h2>
+
+    <h4>What it is</h4>
+    <p>A design that collects data from the same (or a comparable) group of participants at multiple time
+    points, allowing the study of change, development, or stability over time.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when the research question concerns development or change — for example, how students'
+    self-regulation and metacognitive skills evolve over months of interacting with autonomous AI agents —
+    and when temporal sequencing matters for the argument.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p>Hypotheses focus on <strong>trajectories of change</strong> — for example, H₁: self-regulation
+    scores increase significantly from baseline to 6 months to 12 months — tested with repeated-measures
+    or growth-modeling approaches.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Define the cohort and the time points (waves) of data collection.</li>
+      <li>Select measures that are stable and comparable across waves.</li>
+      <li>Recruit a sample with a plan to minimize attrition.</li>
+      <li>Collect data at each wave.</li>
+      <li>Analyze using repeated-measures ANOVA, mixed-effects, or latent growth curve models.</li>
+      <li>Account for and report attrition and missing data.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      Two hundred students complete a metacognitive awareness inventory at baseline, 6 months, and 12
+      months of agentic AI tutor use; a mixed-effects model tests whether scores change significantly
+      over time and whether the trajectory differs by student characteristics.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p>Stronger <strong>internal validity</strong> for claims about change due to temporal precedence, but
+    threatened by <strong>attrition</strong>, <strong>maturation</strong>, and <strong>history effects</strong>
+    (other things happening over time). Reliability includes test–retest stability of instruments across
+    waves.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Power analysis accounts for the number of waves and the expected correlation between repeated
+    measures; because some participants will drop out, researchers typically recruit
+    <strong>20–30% more participants than the minimum required</strong> to retain adequate power at the
+    final wave.</p>
+  </section>
+
+  <!-- ============ 11. ETHNOGRAPHY ============ -->
+  <section class="design cat-qual" id="ethnography">
+    <span class="tag">Ethnography</span>
+    <h2>11. Ethnography</h2>
+
+    <h4>What it is</h4>
+    <p>An immersive, prolonged study of a group's culture, practices, and social dynamics in its natural
+    setting, relying on participant observation, fieldnotes, and thick description.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when the research question is about <strong>culture</strong> — shared norms, routines,
+    and meanings — such as how a school community's everyday practices and relationships shift as an
+    agentic AI assistant becomes part of classroom life.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p><strong>None</strong> formally at the outset — ethnography is deliberately open and inductive.
+    Understanding emerges through prolonged immersion, and any propositions that arise are grounded in,
+    and tested against, ongoing observation rather than stated in advance.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Select a field site and negotiate access.</li>
+      <li>Immerse as a participant-observer over an extended period.</li>
+      <li>Collect fieldnotes, interviews, and artifacts continuously.</li>
+      <li>Use constant comparison to develop categories during, not just after, fieldwork.</li>
+      <li>Write thick, descriptive narrative accounts.</li>
+      <li>Check interpretations with members of the community studied.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      A researcher spends a full semester embedded in one classroom, observing daily lessons, recording
+      fieldnotes on how teachers and students develop informal routines and language around an agentic AI
+      assistant, and conducting periodic informal interviews.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p><strong>Credibility</strong> through prolonged engagement, persistent observation, and
+    triangulation across data types; <strong>transferability</strong> through thick description; and
+    <strong>reflexivity</strong> — the researcher explicitly accounts for their own position and influence
+    on the setting.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Typically <strong>one site or group</strong>, selected purposively for relevance, with no numeric
+    sample-size formula. Adequacy is judged by <strong>depth and duration</strong> of immersion — often
+    six months to a year — rather than by participant count.</p>
+  </section>
+
+  <!-- ============ 12. COMPARATIVE ============ -->
+  <section class="design cat-other" id="comparative">
+    <span class="tag">Comparative</span>
+    <h2>12. Comparative Design</h2>
+
+    <h4>What it is</h4>
+    <p>A design that systematically compares two or more groups, contexts, systems, or cases — which can
+    be done quantitatively (comparing means/outcomes) or qualitatively (comparing configurations of
+    conditions, e.g., qualitative comparative analysis, QCA) — to explain similarities and differences.</p>
+
+    <h4>Why and when to choose it</h4>
+    <p>Choose this when the research question is fundamentally about <strong>what differs across
+    contexts and why</strong> — for example, comparing how cultural background, prior technology
+    experience, and learning preferences shape students' responses to AI-driven personalization across
+    several countries or school systems.</p>
+
+    <h4>Hypothesis, proposition, or neither?</h4>
+    <p><strong>Either, depending on the strand</strong>: a quantitative comparative study states
+    hypotheses about between-group differences (e.g., H₁: acceptance scores differ significantly across
+    countries), while a qualitative comparative study uses propositions about which configurations of
+    conditions are associated with which outcomes.</p>
+
+    <h4>Typical steps</h4>
+    <ol>
+      <li>Select units of comparison on theoretically relevant criteria (not at random).</li>
+      <li>Ensure measurement equivalence — instruments mean the same thing across contexts.</li>
+      <li>Collect comparable data across all units.</li>
+      <li>Analyze differences statistically (ANOVA, MANOVA) and/or configurationally (QCA).</li>
+      <li>Interpret findings in light of contextual factors that explain the differences.</li>
+    </ol>
+
+    <h4>Worked example</h4>
+    <div class="example">
+      <span class="ex-label">Example</span>
+      Student acceptance and learning outcomes with the same agentic AI tutoring system are compared
+      across three countries with different educational cultures, using matched surveys and, where
+      relevant, interviews to explain why acceptance is higher in some contexts than others.
+    </div>
+
+    <h4>Validity & reliability</h4>
+    <p><strong>Cross-cultural / measurement equivalence</strong> is the central concern — instruments must
+    be validated and, if translated, checked for conceptual equivalence across groups. Reliability
+    requires that scales perform consistently (similar Cronbach's alpha) in each context studied.</p>
+
+    <h4>Sampling & sample size</h4>
+    <p>Matched or stratified samples across comparison groups, with sample size for each group determined
+    by power analysis for the planned between-group comparison (e.g., for ANOVA across three countries,
+    each group sized to detect the expected effect with adequate power).</p>
+  </section>
+
+  <!-- ============ SAMPLING TOOLKIT ============ -->
+  <section class="toolkit" id="sampling">
+    <h2>Sampling & Sample Size Toolkit</h2>
+    <p class="lead">A reference for the sampling strategies and sample-size methods referenced across
+    the designs above.</p>
+
+    <div class="toolkit-block">
+      <h3>Probability sampling (used when generalization matters)</h3>
+      <ul>
+        <li><strong>Simple random sampling</strong> — every member of the population has an equal chance
+        of selection; good baseline but requires a full population list.</li>
+        <li><strong>Systematic sampling</strong> — select every k-th case from an ordered list after a
+        random start; simple to implement, can introduce bias if there's a hidden pattern in the list.</li>
+        <li><strong>Stratified sampling</strong> — divide the population into subgroups (e.g., grade
+        level, school type) and sample within each, ensuring representation of key subgroups.</li>
+        <li><strong>Cluster sampling</strong> — randomly select intact groups (e.g., whole classrooms)
+        rather than individuals, practical when individual-level lists aren't available.</li>
+      </ul>
+    </div>
+
+    <div class="toolkit-block">
+      <h3>Non-probability sampling (used in qualitative, case study, action research)</h3>
+      <ul>
+        <li><strong>Purposive sampling</strong> — deliberately select participants/cases that are
+        information-rich for the research question.</li>
+        <li><strong>Convenience sampling</strong> — select whoever is readily accessible (e.g., the
+        researcher's own classroom); efficient but limits generalizability.</li>
+        <li><strong>Snowball sampling</strong> — existing participants refer further participants;
+        useful for hard-to-reach populations.</li>
+        <li><strong>Quota sampling</strong> — fill predetermined quotas for subgroups without random
+        selection within those subgroups.</li>
+      </ul>
+    </div>
+
+    <div class="toolkit-block">
+      <h3>Power analysis (for experiments, regression, comparisons)</h3>
+      <p>Power analysis determines the minimum sample size needed to detect an effect of a given size
+      with a given probability, based on three inputs: the desired <strong>statistical power</strong>
+      (commonly .80, meaning an 80% chance of detecting a real effect), the <strong>significance level
+      (alpha)</strong> (commonly .05), and the <strong>expected effect size</strong> (e.g., Cohen's d for
+      mean differences, or f² for regression). Tools such as G*Power perform this calculation. A study
+      aiming for 80% power to detect a medium effect (d ≈ 0.30) at alpha = .05 might require roughly 400
+      participants for a between-groups comparison, depending on the design's structure.</p>
+    </div>
+
+    <div class="toolkit-block">
+      <h3>Cochran's formula (for survey sample size)</h3>
+      <p>Used to estimate the sample size needed for a survey to estimate a population proportion within
+      a desired margin of error:</p>
+      <div class="formula">n = (Z² · p · (1−p)) / e²</div>
+      <p>where Z is the value associated with the desired confidence level (e.g., 1.96 for 95%
+      confidence), p is the estimated proportion (0.5 is used if unknown, as it maximizes the required
+      sample size), and e is the acceptable margin of error (e.g., 0.05). For finite populations, a
+      finite population correction can be applied to reduce the required size.</p>
+    </div>
+
+    <div class="toolkit-block">
+      <h3>Cronbach's alpha (for instrument reliability, not sample size)</h3>
+      <p>Cronbach's alpha measures the <strong>internal consistency</strong> of a multi-item scale —
+      whether items intended to measure the same construct (e.g., "trust in AI agents") produce
+      correlated responses. Values of .70 or above are generally considered acceptable, .80+ good. It is
+      most relevant during <strong>pilot testing</strong> of a new or adapted instrument; a common rule of
+      thumb for a pilot sample is around 10 respondents per scale item, with a minimum of roughly 30
+      participants overall.</p>
+    </div>
+
+    <div class="toolkit-block">
+      <h3>Saturation method (for qualitative sample size)</h3>
+      <p>Rather than a formula, qualitative sample size is determined by <strong>data saturation</strong>
+      — the point at which additional data collection (interviews, observations) stops yielding new
+      codes, themes, or insights. Saturation is typically assessed and documented during analysis (e.g.,
+      noting that the last two or three interviews produced no new themes), commonly reached between 12
+      and 20 interviews for relatively homogeneous samples, and more for highly diverse groups.</p>
+    </div>
+
+    <div class="toolkit-block">
+      <h3>Other sample-size logics by design</h3>
+      <ul>
+        <li><strong>Multiple case studies:</strong> 4–10 cases, chosen via replication logic rather than
+        a formula.</li>
+        <li><strong>Action research:</strong> the existing intact group (e.g., one class); size is not
+        chosen, it is given by the practice setting.</li>
+        <li><strong>Ethnography:</strong> one site/group, with adequacy judged by duration and depth of
+        immersion rather than headcount.</li>
+        <li><strong>Longitudinal studies:</strong> power-analysis minimum plus an attrition buffer
+        (commonly +20–30%) to maintain power at the final wave.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="refs" id="references">
+    <h3>References</h3>
+    <p>Creswell, J. W., & Creswell, J. D. <em>Research Design: Qualitative, Quantitative, and Mixed
+    Methods Approaches</em> (latest edition). SAGE Publications. — Source for the overall framework of
+    matching research designs (qualitative, quantitative, mixed methods) to research problems, and for
+    the treatment of hypotheses versus research questions across paradigms.</p>
+    <p>Leedy, P. D., & Ormrod, J. E. <em>Practical Research: Planning and Design</em> (latest edition).
+    Pearson. — Source for practical guidance on research design selection, sampling strategies, and
+    validity/reliability considerations across design types.</p>
+    <p>Yin, R. K. <em>Case Study Research and Applications: Design and Methods</em> (latest edition).
+    SAGE Publications. — Source for case study and multiple-case replication logic, theoretical
+    propositions, and case study validity criteria.</p>
+    <p>Note: this guide paraphrases and synthesizes established methodological concepts from these texts
+    for use in this project; it does not reproduce their original text and should be supplemented by
+    direct reading of the relevant chapters for citation in formal work.</p>
+  </footer>
+
+</main>
+
+</body>
+</html>
